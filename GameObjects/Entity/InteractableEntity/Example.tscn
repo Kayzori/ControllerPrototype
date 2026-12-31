@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cyqkw78hd8a5v"]
+
+[ext_resource type="Script" uid="uid://0ugaednjwaes" path="res://GameObjects/Entity/InteractableEntity/InteractableEntityComponent.gd" id="1_fvhak"]
+
+[sub_resource type="GDScript" id="GDScript_fvhak"]
+script/source = "class_name CameraInteractionComponent extends Node
+"
+
+[node name="AnyNodeType" type="Node3D" unique_id=870000943]
+
+[node name="InteractableEntityComponent" type="Node" parent="." unique_id=1168658766 node_paths=PackedStringArray("parent", "camera_position", "camera_lock")]
+script = ExtResource("1_fvhak")
+parent = NodePath("..")
+camera_position = NodePath("../CameraPosition (when the camera go when it switch)")
+camera_lock = NodePath("../CameraLock (where the camera face when it switch)")
+metadata/_custom_type_script = "uid://0ugaednjwaes"
+
+[node name="CameraPosition (when the camera go when it switch)" type="Node3D" parent="." unique_id=241672140]
+
+[node name="CameraLock (where the camera face when it switch)" type="Node3D" parent="." unique_id=2116222257]
+
+[node name="CameraInteractionComponent (if you need pointer interaction)" type="Node" parent="." unique_id=1462693450]
+script = SubResource("GDScript_fvhak")
+metadata/_custom_type_script = "uid://dxuebfwlx2wuu"

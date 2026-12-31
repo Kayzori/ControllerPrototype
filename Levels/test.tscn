@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bridy51mrv0oe"]
+
+[ext_resource type="PackedScene" uid="uid://cy6kttjre80x6" path="res://GameObjects/Entity/InteractableEntity/Player/Player.tscn" id="1_cljdu"]
+[ext_resource type="PackedScene" uid="uid://cto2ltiq06tyf" path="res://GameObjects/Entity/InteractableEntity/Test/Test.tscn" id="1_uvd1l"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cljdu"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_uvd1l"]
+sky_material = SubResource("ProceduralSkyMaterial_cljdu")
+
+[sub_resource type="Environment" id="Environment_p4erq"]
+background_mode = 2
+sky = SubResource("Sky_uvd1l")
+
+[sub_resource type="BoxMesh" id="BoxMesh_5tbwn"]
+size = Vector3(17, 1, 16)
+
+[node name="Node3D" type="Node3D" unique_id=1964019768]
+
+[node name="StaticBody3D" parent="." unique_id=1516670463 instance=ExtResource("1_uvd1l")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 4, 2, 5)
+
+[node name="StaticBody3D2" parent="." unique_id=489383934 instance=ExtResource("1_uvd1l")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 4, 2, -5)
+
+[node name="StaticBody3D3" parent="." unique_id=582460895 instance=ExtResource("1_uvd1l")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -5, 2, -5)
+
+[node name="StaticBody3D4" parent="." unique_id=1897400475 instance=ExtResource("1_uvd1l")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -5, 2, 4)
+
+[node name="StaticBody3D5" parent="." unique_id=2031316102 instance=ExtResource("1_uvd1l")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6, 2, -1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1665845809]
+environment = SubResource("Environment_p4erq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1140339305]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CharacterBody3D" parent="." unique_id=91321507 instance=ExtResource("1_cljdu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.40393472, -2)
+
+[node name="CharacterBody3D2" parent="." unique_id=1890250638 instance=ExtResource("1_cljdu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.40393472, 3)
+
+[node name="FiniteStateMachine" parent="CharacterBody3D2" index="0" unique_id=1825679605 node_paths=PackedStringArray("init_state")]
+init_state = NodePath("PlayerStateMidInteraction")
+
+[node name="InteractableEntityComponent" parent="CharacterBody3D2" index="3" unique_id=1935932028]
+grab_controller_at_start = false
+
+[node name="CharacterBody3D3" parent="." unique_id=773794146 instance=ExtResource("1_cljdu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.40393472, 2)
+
+[node name="FiniteStateMachine" parent="CharacterBody3D3" index="0" unique_id=1825679605 node_paths=PackedStringArray("init_state")]
+init_state = NodePath("PlayerStateMidInteraction")
+
+[node name="InteractableEntityComponent" parent="CharacterBody3D3" index="3" unique_id=1935932028]
+grab_controller_at_start = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1474611896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.107299805, 0, 0.5)
+mesh = SubResource("BoxMesh_5tbwn")
+
+[editable path="CharacterBody3D2"]
+[editable path="CharacterBody3D3"]

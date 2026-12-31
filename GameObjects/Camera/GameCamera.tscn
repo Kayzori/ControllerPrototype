@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bjddtuu3qi8ni"]
+
+[ext_resource type="Script" uid="uid://dx5cvg3ljp52i" path="res://GameObjects/Camera/GameCamera.gd" id="1_03751"]
+
+[node name="GameCamera" type="Node3D" unique_id=158264087]
+script = ExtResource("1_03751")
+
+[node name="HorizontalPivot" type="Node3D" parent="." unique_id=983370554]
+
+[node name="VerticalPivot" type="Node3D" parent="HorizontalPivot" unique_id=1220759273]
+
+[node name="Camera3D" type="Camera3D" parent="HorizontalPivot/VerticalPivot" unique_id=1159409439]
+current = true
+
+[node name="Pointer" type="RayCast3D" parent="HorizontalPivot/VerticalPivot" unique_id=376212158]
+target_position = Vector3(0, 0, -3)
+debug_shape_thickness = 5

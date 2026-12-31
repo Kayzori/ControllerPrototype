@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cto2ltiq06tyf"]
+
+[ext_resource type="Script" uid="uid://dxt3a0dihluwr" path="res://GameObjects/Entity/InteractableEntity/Test/Test.gd" id="1_m4nx6"]
+[ext_resource type="Script" uid="uid://0ugaednjwaes" path="res://GameObjects/Entity/InteractableEntity/InteractableEntityComponent.gd" id="1_rwfgs"]
+[ext_resource type="Script" uid="uid://di015c5o30cki" path="res://GameObjects/Camera/GameCameraSettings.gd" id="2_m4nx6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5tbwn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5tbwn"]
+
+[sub_resource type="Resource" id="Resource_5tbwn"]
+script = ExtResource("2_m4nx6")
+relative_to_parent = false
+mode = 1
+metadata/_custom_type_script = "uid://di015c5o30cki"
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1516670463]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_m4nx6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=457298283]
+shape = SubResource("BoxShape3D_5tbwn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=750538830]
+mesh = SubResource("BoxMesh_5tbwn")
+
+[node name="InteractableEntityComponent" type="Node" parent="." unique_id=1281358001 node_paths=PackedStringArray("parent", "camera_position", "camera_lock")]
+script = ExtResource("1_rwfgs")
+parent = NodePath("..")
+camera_settings = SubResource("Resource_5tbwn")
+camera_position = NodePath("../CameraPosition")
+camera_lock = NodePath("../CameraLock")
+metadata/_custom_type_script = "uid://0ugaednjwaes"
+
+[node name="CameraPosition" type="Node3D" parent="." unique_id=955672891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, 4)
+
+[node name="CameraLock" type="Node3D" parent="." unique_id=1684617561]

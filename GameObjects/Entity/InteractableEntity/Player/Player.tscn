@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cy6kttjre80x6"]
+
+[ext_resource type="Script" uid="uid://b01jtdfwf1alh" path="res://GameObjects/Entity/InteractableEntity/Player/Player.gd" id="1_od76a"]
+[ext_resource type="Script" uid="uid://drt8k63aqvsy4" path="res://Addons/StateMachine/FiniteStateMachine/FiniteStateMachine.gd" id="2_5ruhn"]
+[ext_resource type="Script" uid="uid://drpc5a3t1a2xd" path="res://GameObjects/Entity/InteractableEntity/Player/States/PlayerStateIdle.gd" id="3_qedkl"]
+[ext_resource type="Script" uid="uid://babft535f7ekb" path="res://GameObjects/Entity/InteractableEntity/Player/States/PlayerStateRun.gd" id="4_qedkl"]
+[ext_resource type="Script" uid="uid://bq1xtkx6qejhq" path="res://GameObjects/Entity/InteractableEntity/Player/States/PlayerMidInteraction.gd" id="5_qedkl"]
+[ext_resource type="Script" uid="uid://0ugaednjwaes" path="res://GameObjects/Entity/InteractableEntity/InteractableEntityComponent.gd" id="6_bgid3"]
+[ext_resource type="Script" uid="uid://di015c5o30cki" path="res://GameObjects/Camera/GameCameraSettings.gd" id="7_rtkuc"]
+[ext_resource type="Script" uid="uid://nwow6qkff5do" path="res://GameObjects/Entity/InteractableEntity/Player/CameraInteraction.gd" id="8_rtkuc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5tbwn"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5tbwn"]
+
+[sub_resource type="Resource" id="Resource_hy76j"]
+script = ExtResource("7_rtkuc")
+metadata/_custom_type_script = "uid://di015c5o30cki"
+
+[node name="Player" type="CharacterBody3D" unique_id=91321507]
+script = ExtResource("1_od76a")
+speed = 10
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1825679605 node_paths=PackedStringArray("init_state")]
+script = ExtResource("2_5ruhn")
+init_state = NodePath("PlayerStateIdle")
+metadata/_custom_type_script = "uid://drt8k63aqvsy4"
+
+[node name="PlayerStateIdle" type="Node" parent="FiniteStateMachine" unique_id=2141842295]
+script = ExtResource("3_qedkl")
+metadata/_custom_type_script = "uid://cdd4gilqp0ch"
+
+[node name="PlayerStateRun" type="Node" parent="FiniteStateMachine" unique_id=1698322377]
+script = ExtResource("4_qedkl")
+metadata/_custom_type_script = "uid://cdd4gilqp0ch"
+
+[node name="PlayerStateMidInteraction" type="Node" parent="FiniteStateMachine" unique_id=1503793333]
+script = ExtResource("5_qedkl")
+metadata/_custom_type_script = "uid://cdd4gilqp0ch"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1079634269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_5tbwn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=63589875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_5tbwn")
+
+[node name="InteractableEntityComponent" type="Node" parent="." unique_id=1935932028 node_paths=PackedStringArray("parent", "camera_position", "camera_lock")]
+script = ExtResource("6_bgid3")
+parent = NodePath("..")
+grab_controller_at_start = true
+camera_settings = SubResource("Resource_hy76j")
+camera_position = NodePath("../CameraPosition")
+camera_lock = NodePath("../CameraLock")
+metadata/_custom_type_script = "uid://0ugaednjwaes"
+
+[node name="CameraPosition" type="Node3D" parent="." unique_id=2021010738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CameraLock" type="Node3D" parent="." unique_id=349930499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, 0)
+
+[node name="CameraInteractionComponent" type="Node" parent="." unique_id=428617025]
+process_mode = 4
+script = ExtResource("8_rtkuc")
+metadata/_custom_type_script = "uid://dxuebfwlx2wuu"
+
+[connection signal="controller_entered" from="InteractableEntityComponent" to="." method="_on_interactable_entity_component_controller_entered"]
+[connection signal="controller_exited" from="InteractableEntityComponent" to="." method="_on_interactable_entity_component_controller_exited"]
